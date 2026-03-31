@@ -8,6 +8,12 @@ import Cards from './Cards/Cards.tsx'
 import InputField from './InputField/InputField.tsx';
 import { useState, useRef, useContext  } from 'react'
 import { UserContext } from './context/name.context.tsx'
+import { Routes, Route } from 'react-router'
+import Menu from './MenuR/Menu.tsx'
+import Login from './LoginR/Login.tsx'
+import Movie from './MovieR/Movie.tsx'
+import Favorites from './FavoritesR/Favorites.tsx'
+
 
 export type Profile = {name: string, isLogined: boolean}[];
 
@@ -62,23 +68,15 @@ function App() {
 
 
   return (
-    <>
-    <Header loggedInProfiles={loggedInProfiles} handleLogout={handleLogout}/>
-    <Paragraph />
-
-    <SearchFilmLine>
-        <Search />
-        <Button text="Войти"/>
-    </SearchFilmLine>
-    
-    <Cards/>
-
-      <Header loggedInProfiles={loggedInProfiles} handleLogout={handleLogout}/>
-      <div style={{display: "flex", flexDirection:"column", rowGap: "27px", alignItems: "flex-start"}}>
-        <span className='enter'>Вход</span>
-        <InputField ref={nameRef}/>
-        <Button text="Войти в профиль" onClick={handleLogin} />
-      </div>
+    <>    
+    <Routes>
+      <Route element={<Header loggedInProfiles={loggedInProfiles} handleLogout={handleLogout}/>}>
+        <Route path="/" element={<Menu />} />
+        <Route path="/login" element={<Login nameRef={nameRef} handleLogin={handleLogin}/>} />
+        <Route path="/movie/:id" element={<Movie />} />
+        <Route path="/favorites" element={<Favorites />} />
+      </Route>
+    </Routes>
     </>
   )
 }
